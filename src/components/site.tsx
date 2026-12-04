@@ -42,6 +42,13 @@ const PILL_TAIL = [
   { label: "About", href: "/about" },
 ];
 
+// AI Research & Labs: one page (team, title, abstract -> AI audit); both links land on it.
+const LABS_PATH = "/ai-research-labs";
+const LABS_NAV = [
+  { label: "Acceptance Letter", href: `${LABS_PATH}#acceptance-letter` },
+  { label: "Certificate Application", href: `${LABS_PATH}#certificate` },
+];
+
 /** The Voice promo that sits in every mega menu: a deep-navy card with the green live dot. */
 function VoiceCard() {
   return (
@@ -120,6 +127,34 @@ function Dropdown({ cat }: { cat: (typeof CATEGORIES)[number] }) {
           </div>
           <VoiceCard />
         </div>
+      </div>
+    </li>
+  );
+}
+
+/** A small menu under the nav for AI Research & Labs. Opens on hover and on keyboard focus. */
+function LabsMenu() {
+  return (
+    <li className="group relative">
+      <NavLink
+        href={LABS_PATH}
+        className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium transition-colors"
+        activeClassName="bg-sky text-navy"
+        idleClassName="text-ink hover:text-navy group-hover:bg-sky group-hover:text-navy"
+      >
+        AI Research &amp; Labs
+        {CHEVRON}
+      </NavLink>
+      <div className="invisible absolute left-0 top-full z-50 w-64 translate-y-1 pt-2 opacity-0 transition-[opacity,transform,visibility] delay-200 duration-150 group-hover:visible group-hover:delay-0 group-focus-within:delay-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+        <ul className="rounded-2xl border border-line bg-white p-2 shadow-[0_30px_60px_-30px_rgba(1,30,90,0.35)]">
+          {LABS_NAV.map((n) => (
+            <li key={n.href}>
+              <Link href={n.href} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-canvas hover:text-navy">
+                {n.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </li>
   );
@@ -234,6 +269,7 @@ export function Header() {
                 Voice AI
               </a>
             </li>
+            <LabsMenu />
             {pillCats.map((c) => (
               <Dropdown key={c.key} cat={c} />
             ))}
@@ -277,6 +313,23 @@ export function Header() {
                   {n.label}
                 </Link>
               ))}
+              <details className="rounded-xl">
+                <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-2.5 font-medium text-ink">
+                  AI Research &amp; Labs
+                  <svg className="chev size-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <ul className="ml-3 border-l border-line pl-3">
+                  {LABS_NAV.map((n) => (
+                    <li key={n.href}>
+                      <Link href={n.href} className="block py-2 text-sm text-ink-3 hover:text-navy">
+                        {n.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
               {CATEGORIES.map((c) => (
                 <details key={c.key} className="rounded-xl">
                   <summary className="flex cursor-pointer list-none items-center justify-between rounded-xl px-3 py-2.5 font-medium text-ink">
@@ -345,7 +398,7 @@ export function Footer() {
   const cols = [
     {
       h: "Company",
-      links: [...FLAT_NAV, ...TAIL_NAV, { label: "RL environments & AI data", href: "/ai-training-data-rl-environments" }, ...CATEGORIES.filter((c) => !["services", "technologies"].includes(c.key)).map((c) => ({ label: c.label, href: c.base }))],
+      links: [...FLAT_NAV, ...TAIL_NAV, { label: "AI Research & Labs", href: LABS_PATH }, { label: "RL environments & AI data", href: "/ai-training-data-rl-environments" }, ...CATEGORIES.filter((c) => !["services", "technologies"].includes(c.key)).map((c) => ({ label: c.label, href: c.base }))],
     },
     { h: "Services", links: list("services") },
     { h: "Technologies", links: list("technologies") },
