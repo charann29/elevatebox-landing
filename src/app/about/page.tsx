@@ -4,7 +4,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { CLIENTS, COMPANY } from "@/lib/content";
-import { FOUNDER_BIO, LINKS, PROFILE, TIMELINE } from "@/lib/profile";
+import { FOUNDER_BIO, LINKS, NUMBERS_AS_OF, NUMBERS_BASIS, PROFILE, TIMELINE } from "@/lib/profile";
 import { Header, Footer } from "@/components/site";
 import { PageHero, Section } from "@/components/blocks";
 
@@ -68,7 +68,21 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        <Section tinted eyebrow="What we do" title="What ElevateBox builds">
+        <Section id="numbers" tinted eyebrow="Our numbers" title="How we count our numbers">
+          <p className="max-w-3xl leading-relaxed text-ink-2">
+            Every figure on this site comes from ElevateBox&apos;s own records, as of {NUMBERS_AS_OF}. This is what each one counts.
+          </p>
+          <dl className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {NUMBERS_BASIS.map((n) => (
+              <div key={n.l} className="rounded-2xl bg-white p-6 shadow-sm">
+                <dt className="font-semibold text-brand"><span className="text-2xl">{n.v}</span> {n.l}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-ink-muted">{n.how}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section eyebrow="What we do" title="What ElevateBox builds">
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PROFILE.services.map((s) => (
               <li key={s} className="rounded-2xl bg-white p-6 font-semibold text-brand shadow-sm">{s}</li>

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
+import { PAGES_REVIEWED } from "@/lib/company";
 import { COMPANY, DISCOVERY, HOME_STATS, PROCESS_STEPS, PROJECTS, serviceIcon } from "@/lib/content";
 import { CountUp } from "@/components/count-up";
 import { Crumbs } from "@/components/blocks";
@@ -621,3 +622,13 @@ export function Toc({ items }: { items: { id: string; text: string; level?: numb
 }
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Visible freshness line for service, industry, technology and city pages.
+export function Updated({ className = "mt-5 text-sm text-white/70" }: { className?: string }) {
+  const label = new Date(PAGES_REVIEWED).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <p className={className}>
+      Last updated <time dateTime={PAGES_REVIEWED}>{label}</time>
+    </p>
+  );
+}

@@ -15,6 +15,7 @@ export const metadata: Metadata = pageMeta(META_TITLE, META_DESC, "/sitemap-page
 const PAGES = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
+  { label: "Glossary", href: "/glossary" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Products", href: "/products" },
   { label: "Courses", href: "/courses" },

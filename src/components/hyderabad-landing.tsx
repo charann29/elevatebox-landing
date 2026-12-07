@@ -5,6 +5,7 @@ import { AREAS, VOICE_PILLAR, type HydPage } from "@/lib/hyderabad";
 import { clustersOf } from "@/lib/global";
 import { Header, Footer, PillCta } from "@/components/site";
 import { Crumbs, DiscoveryOffer, Faq } from "@/components/blocks";
+import { Updated } from "@/components/inner";
 import { JsonLd, ORG, breadcrumb, faqPage, ld, service } from "@/lib/schema";
 
 const COL = "mx-auto w-[min(1216px,100%-32px)]";
@@ -101,6 +102,7 @@ export function HyderabadLanding({ page }: { page: HydPage }) {
             <Crumbs items={crumbs} />
             <h1 className="mt-8 max-w-4xl text-4xl font-[700] leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl">{page.h1}</h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">{page.sub}</p>
+            <Updated className="mt-3 text-sm text-white/60" />
             <dl className="mt-9 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
               {proof.map((s) => (
                 <div key={s.l} className="rounded-2xl border border-white/15 bg-white/10 p-4">

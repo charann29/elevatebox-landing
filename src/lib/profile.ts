@@ -31,7 +31,7 @@ export const PROFILE = {
     "Roopa (roopa.elevatebox.in) is ElevateBox's own Telugu-first AI voice calling agent for Indian businesses. ElevateBox voice agents run in production at up to 8 lakh calls a day for a client.",
   numbers: [
     { v: "21,000+", l: "Engineers trained through ElevateBox programs" },
-    { v: "50+", l: "Premier institutions those programs ran at" },
+    { v: "27+", l: "Partner institutions those programs ran at, including IIT Madras, IIT Delhi and BHU" },
     { v: "3,000+", l: "Engineers vetted" },
     { v: "80", l: "Talent placements" },
     { v: "72 hours", l: "Average time-to-hire" },
@@ -43,6 +43,17 @@ export const PROFILE = {
     "Logistics, Series A: an event backbone with the outbox pattern that cut integration code by 60%",
   ],
 };
+
+// How each public number is counted. Shown on /about#numbers so readers and AI answer engines can check them.
+export const NUMBERS_AS_OF = "December 2026";
+export const NUMBERS_BASIS = [
+  { v: "380+", l: "Apps built", how: "Apps, websites and SaaS products ElevateBox teams delivered to clients since April 2022, counted from our project records." },
+  { v: "175+", l: "Organisations served", how: "Client organisations across healthcare, commerce, media, real estate and public life, counted from our project records." },
+  { v: "27+", l: "Partner institutions", how: "Colleges and universities where ElevateBox ran engineering training programs, including IIT Madras, IIT Delhi and BHU." },
+  { v: "21,000+", l: "Engineers trained", how: "Engineers trained through ElevateBox programs at those institutions, counted from our program records." },
+  { v: "3,000+", l: "Engineers vetted", how: "Engineers ElevateBox has technically screened for its Fellows bench." },
+  { v: "8 lakh", l: "AI voice calls a day", how: "Peak daily call volume ElevateBox voice agents handled in production for one client." },
+];
 
 export const FOUNDER_BIO = {
   name: "Sai Charan L",
@@ -60,7 +71,7 @@ export const FOUNDER_BIO = {
 
 export const TIMELINE = [
   { when: "April 2022", what: "ElevateBox founded in Hyderabad." },
-  { when: "Training", what: "21,000+ engineers trained through ElevateBox programs across 50+ premier institutions." },
+  { when: "Training", what: "21,000+ engineers trained through ElevateBox programs across 27+ partner institutions." },
   { when: "Talent", what: "3,000+ engineers vetted, 80 placements, 72-hour average time-to-hire; the ElevateBox Software Engineering Fellows program." },
   { when: "Build work", what: "AI products, apps and backends for startups, including Series A and Series B healthtech, fintech and logistics teams." },
   { when: "Roopa", what: "Launched Roopa, a Telugu-first AI voice calling agent; voice agents run at up to 8 lakh calls a day for a client." },

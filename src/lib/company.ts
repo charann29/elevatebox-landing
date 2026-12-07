@@ -1,5 +1,8 @@
 // Own module so client components (quote and consult forms) can import it without pulling
 // content.ts and every blog post JSON into the browser bundle.
+// Date service, industry, technology and city pages were last reviewed. Shown on those pages; bump when they are revised.
+export const PAGES_REVIEWED = "2026-12-08";
+
 export const COMPANY = {
   name: "ElevateBox",
   legal: "ElevateScale Technologies Private Limited",

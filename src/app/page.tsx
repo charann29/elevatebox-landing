@@ -29,7 +29,7 @@ const WA = `https://wa.me/${COMPANY.whatsapp.replace(/\D/g, "")}`;
 
 const PROOF = [
   { v: "380+", l: "Apps built to date" },
-  { v: "350+", l: "MSMEs served" },
+  { v: "175+", l: "Organisations served" },
   { v: "27+", l: "Partner institutions, including IIT Madras, IIT Delhi and BHU" },
   { v: "< 6 hrs", l: "To respond to any bug or problem" },
 ];
@@ -384,6 +384,9 @@ export default function Home() {
               </div>
             ))}
           </dl>
+          <p className={`${COL} -mt-6 pb-10 text-xs text-ink-3 sm:-mt-8`}>
+            Source: ElevateBox records, December 2026. <Link href="/about#numbers" className="underline">How we count these numbers</Link>.
+          </p>
         </section>
 
         {/* ── Proof, not promises: two client stories ── */}

@@ -24,6 +24,7 @@ import {
   PriceCta,
   ProcessTimeline,
   RichHero,
+  Updated,
   SidePanel,
   TrustStrip,
   WorkRow,
@@ -82,6 +83,7 @@ export default async function EntryPage({
           eyebrow={cat.label}
           title={entry.title}
           lead={entry.tagline}
+          meta={<Updated />}
           crumbs={[{ label: cat.label, href: cat.base }, { label: entry.name }]}
           visual={<HeroVisual img={pageImage(`${category}-${entry.slug}`)} seed={`${category} ${entry.slug} ${entry.name}`} chip={entry.name} priority />}
         />

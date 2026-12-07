@@ -6,7 +6,7 @@ import { Header, Footer } from "@/components/site";
 import { JsonLd, ORG, breadcrumb, faqPage, ld } from "@/lib/schema";
 import { GLOBAL_GROUPS, clustersOf } from "@/lib/global";
 import { RelatedLinks } from "@/components/hyderabad-landing";
-import { COL, EntryCards, FaqCards, FeaturedCards, Head, HeroVisual, PriceCta, RichHero, TrustStrip, WorkRow, pageImage } from "@/components/inner";
+import { COL, EntryCards, FaqCards, FeaturedCards, Head, HeroVisual, PriceCta, RichHero, TrustStrip, Updated, WorkRow, pageImage } from "@/components/inner";
 
 export const dynamicParams = false;
 
@@ -43,6 +43,7 @@ export default async function CategoryPage({
           eyebrow={cat.label}
           title={`${cat.label} we deliver`}
           lead={cat.blurb}
+          meta={<Updated />}
           crumbs={[{ label: cat.label }]}
           visual={<HeroVisual img={pageImage(cat.key)} seed={`${cat.key} index`} chip={`${cat.items.length} ${cat.label.toLowerCase()}`} priority />}
         />
