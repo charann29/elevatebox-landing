@@ -134,7 +134,7 @@ const CLIENT_ROWS: [string, string, number][][] = [
     ["haritha", "Haritha Wellness", 162], ["soilfirst", "SoilFirst", 321], ["beingwise", "BeingWise", 320],
     ["gnk", "GNK Educational Institute", 320], ["spin100", "Spin 100", 82], ["iiat", "IIAT", 137], ["fortuneit", "Fortune IT", 75],
     ["nscfarms", "NSC Farms", 170], ["clinicalnote", "Clinical Note AI", 54], ["penheal", "Penheal", 338], ["jalsetu", "JalSetu", 320],
-    ["travelconnect", "TravelConnect", 320], ["monsoon", "Monsoon", 247], ["happyfeet", "Happy Feet School", 276],
+    ["happyfeet", "Happy Feet School", 276],
   ],
 ];
 
