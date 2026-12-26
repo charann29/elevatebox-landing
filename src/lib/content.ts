@@ -414,6 +414,24 @@ const SERVICES: Entry[] = [
       ["Team training", "Phishing and secure-handling training that people finish."],
     ),
   },
+  {
+    slug: "ecommerce-store-setup",
+    name: "E-commerce Store Setup",
+    title: "Your online store, built in 48 hours",
+    seoTitle: "E-commerce Store Setup in 48 Hours, India | ElevateBox",
+    meta: "E-commerce store setup in India: your online store built in 48 hours with payments, WhatsApp automation, AI calling and cart follow-up, in one package.",
+    tagline: "Store, payments, WhatsApp automation, AI calling and cart follow-up in one package.",
+    intro:
+      "You send product photos and prices. We build the store, connect payments and shipping, and set up WhatsApp messages, AI calls and cart follow-up, all in one package.",
+    bullets: b(
+      ["Store design", "A home page and product pages made for your brand, built for the phone first."],
+      ["Payments and COD", "UPI, cards and cash on delivery. Money goes straight to your bank."],
+      ["WhatsApp automation", "Order confirmations, delivery updates and common answers go out by themselves."],
+      ["AI calling", "An AI voice answers and makes calls in Telugu, Hindi and English."],
+      ["Cart follow-up", "A shopper who leaves without paying gets a WhatsApp reminder, then a call."],
+      ["Training", "A walkthrough recording so you can run orders and products from your phone."],
+    ),
+  },
 ];
 
 /* ------------------------------------------------------------------ */

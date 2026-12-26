@@ -13,6 +13,7 @@ import { FAQS } from "@/lib/content";
 import { clustersOf } from "@/lib/global";
 import { RelatedLinks } from "@/components/hyderabad-landing";
 import { QuoteForm, Section } from "@/components/blocks";
+import { EcommerceStorePage, STORE_PATH } from "@/components/ecommerce-store";
 import {
   COL,
   EntryCards,
@@ -60,6 +61,7 @@ export default async function EntryPage({
   const cat = getCategory(category);
   const entry = getEntry(category, slug);
   if (!cat || !entry) notFound();
+  if (`${cat.base}/${entry.slug}` === STORE_PATH) return <EcommerceStorePage title={entry.title} description={entryDesc(cat, entry)} />;
 
   const siblings = cat.items.filter((i) => i.slug !== entry.slug).slice(0, 8);
   const quotes = TESTIMONIALS.slice(0, 3);
