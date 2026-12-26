@@ -6334,5 +6334,5 @@ document.querySelectorAll('.vbox').forEach(function(b){var p=b.querySelectorAll(
 (function(){var nav=document.querySelector('nav'),links=[].slice.call(nav.querySelectorAll('a')),heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),cur=-1,busy=0;
 function spy(){busy=0;var k=0;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<140)k=i}if(k===cur)return;cur=k;
 links.forEach(function(a,i){a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
-var a=links[k],top=a.offsetTop-nav.offsetTop;if(top<nav.scrollTop+8)nav.scrollTop=top-8;else if(top+a.offsetHeight>nav.scrollTop+nav.clientHeight-8)nav.scrollTop=top+a.offsetHeight-nav.clientHeight+8}
+var r=links[k].getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top+8)nav.scrollTop-=n.top+8-r.top;else if(r.bottom>n.bottom-8)nav.scrollTop+=r.bottom-n.bottom+8}
 addEventListener('scroll',function(){if(!busy){busy=1;requestAnimationFrame(spy)}},{passive:true});spy()})();</script></body></html>
