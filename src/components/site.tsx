@@ -119,6 +119,11 @@ function Dropdown({ cat }: { cat: (typeof CATEGORIES)[number] }) {
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-line pt-3 text-sm font-semibold">
               <Link href={cat.base} className="text-navy hover:underline">{`View all ${cat.items.length} ${cat.label.toLowerCase()} →`}</Link>
               {cat.key === "services" && (
+                <Link href="/services/ecommerce-store-setup" className="text-navy hover:underline">
+                  New: online store in 48 hours →
+                </Link>
+              )}
+              {cat.key === "services" && (
                 <Link href="/mobile-app-development-company-hyderabad" className="text-ink-3 hover:text-navy">
                   App development in Hyderabad →
                 </Link>
@@ -339,6 +344,13 @@ export function Header() {
                     </svg>
                   </summary>
                   <ul className="ml-3 border-l border-line pl-3">
+                    {c.key === "services" && (
+                      <li>
+                        <Link href="/services/ecommerce-store-setup" className="block py-2 text-sm font-semibold text-navy">
+                          New: online store in 48 hours
+                        </Link>
+                      </li>
+                    )}
                     {c.items.map((i) => (
                       <li key={i.slug}>
                         <Link href={`${c.base}/${i.slug}`} className="block py-2 text-sm text-ink-3 hover:text-navy">
