@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ChristmasTheme } from "@/components/christmas-theme";
 import { FloatingActions } from "@/components/site";
 import { OG_IMG } from "@/lib/content";
 import { lexend } from "@/lib/lexend";
@@ -61,6 +62,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <FloatingActions />
+        {/* Christmas overlay, decoration only. To remove: delete this line and the christmas-* files in src/components. */}
+        <ChristmasTheme />
       </body>
     </html>
   );
