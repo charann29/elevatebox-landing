@@ -8,6 +8,7 @@ import { AuthorBox, BlogCover, Byline, COL, Head, PriceCta, RichHero, Toc, slugi
 import { FOUNDER, JsonLd, ORG, breadcrumb, ld } from "@/lib/schema";
 import { BLOG_PATH, getStudioPost, getStudioPosts } from "@/lib/cms";
 import { StudioArticle, studioMetadata } from "@/components/studio-article";
+import { ShareLinks } from "@/components/share-links";
 
 export const dynamicParams = false;
 
@@ -66,6 +67,7 @@ export default async function PostPage({
         p={s}
         path={`${BLOG_PATH}/${slug}`}
         crumbs={[{ name: "Blogs", path: BLOG_PATH }, { name: s.breadcrumbLabel ?? s.title, path: `${BLOG_PATH}/${slug}` }]}
+        recent={(await getStudioPosts()).filter((o) => o.slug !== slug).slice(0, 3)}
       />
     );
   const p = getPost(slug);
@@ -106,9 +108,12 @@ export default async function PostPage({
           crumbs={[{ label: "Blogs", href: "/blogs" }, { label: p.category }]}
           actions={false}
           meta={
-            <Byline>
-              {fmt(p.date)} · {p.readMins} min read
-            </Byline>
+            <>
+              <Byline>
+                {fmt(p.date)} · {p.readMins} min read
+              </Byline>
+              <ShareLinks path={`/blogs/${p.slug}`} title={p.title} />
+            </>
           }
           visual={
             <div className="overflow-hidden rounded-[28px] ring-1 ring-white/15">
